@@ -1,9 +1,13 @@
 # Basic Use
 
+## Importing Tenue and Selecting the Instrument
+
 Import Tenue and indicate that we using the `ogse` instrument:
 
       from tenue import *
       import tenue.instrument.ogse
+
+## Making and Using Biases, Darks, and Flats
 
 Now lets make a bias, darks, flat in r: 
 
