@@ -55,20 +55,27 @@ These two can be combined by checking for the appropriate file. If it exists, it
       else:
           %time makedark(rawdir + "20241105/executor/images/2024B-0003/0/1/*.fz", 60)
 
+## Stacking: First Iteration
 
-
-
+To create an initial stack of object exposures, load the appropriate bias, dark, and flat, and then use:
 
       makeobject("/nas/archive-colibri/raw/20241031/executor/images/2024B-1000/20241030054756/0/*.fz", \
                      "grb", "r", triggertime="2024-10-30T05:48:03")
+
+This will produce these files:
 
       grb-r-sky.fits
       grb-r.fits
 
 The `triggertime` argument is optional, but if it is given then `makeobject` will show the time between the first and last observation and the trigger.
 
-The image will be aligned according to the telescope offsets given in the image headers. These are not completely accurate. Therefore, we do a second iteration aligning the images using an isolated star. Find the approximate coordinates (x,y) of an isolated star in the image show by `makeobject`. In this case, x = 700 and y = 1100 are suitable. Then run it again as follows:
+## Stacking: Second Iteration
 
+The first image will be aligned according to the telescope offsets given in the image headers. These are not completely accurate. Therefore, we do a second iteration aligning the images using an isolated star. Find the approximate coordinates (x,y) of an isolated star in the image show by `makeobject`. In this case, x = 700 and y = 1100 are suitable. Then run it again as follows:
+
+      makeobject("/nas/archive-colibri/raw/20241031/executor/images/2024B-1000/20241030054756/0/*.fz", \
+                 "grb", "r", triggertime="2024-10-30T05:48:03",
+                 xalign=700, yalign=1100)
 
 
 
